@@ -1,26 +1,164 @@
-@import "tailwindcss";
+@import "tailwindcss"; /* Tailwind CSS imports No need to add 3 times like this @import{*components *utilities *base} because of this is version 4 */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* this is file working as a global CSS file for your application, defining the default styles and color variables used throughout the app. It includes both light and dark mode themes, as well as utility classes from Tailwind CSS. */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  /* --color-colorName:var(--font-sans) */
+  /* =======Explain this code how to work hear========= */
+  /* --propertyName-variableName:var{var means variables}(--your declare variable name, dark & :root block inside) */
+
+  /* update code start hear */
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-surface: var(--color-surface);
+  --color-primary: var(--color-primary);
+  --color-primaryHover: var(--color-primary-hover);
+  --color-textPrimary: var(--color-primary);
+  --color-success: var(--color-success);
+  --color-error: var(--color-error);
+  --color-warning: var(--color-warning);
+  --color-disabledBg: var(--color-disabled-background);
+  --color-disabledText: var(--color-disabled-text);
+}
+
+/* update code start hear */
+:root {
+  /* Base colors we declare hear this color code. It's work hear just a variable and default theme light modes*/
+
+  --color-background: #ffffff; /* page background */
+  --color-foreground: #171717; /* main text color */
+  --color-surface: #f9fafb; /* card, panel backgrounds */
+  --color-border: #e2e8f0; /* borders, dividers */
+  --color-muted: #6b7280; /* secondary text, placeholders */
+
+  /* Primary colors */
+  --color-primary: #2563eb; /* main primary color (blue-600) */
+  --color-primary-hover: #1d4ed8; /* hover state */
+  --color-primary-active: #1e40af; /* active state */
+  --color-primary-text: #ffffff; /* text on primary buttons */
+
+  /* Text colors */
+  --color-text-primary: var(--color-foreground);
+  --color-text-secondary: #4b5563; /* less prominent text */
+  --color-text-inverse: #ffffff;
+
+  /* Button backgrounds */
+  --color-button-background: var(--color-primary);
+  --color-button-hover: var(--color-primary-hover);
+  --color-button-active: var(--color-primary-active);
+  --color-button-text: var(--color-primary-text);
+
+  /* Input fields */
+  --color-input-background: #f3f4f6; /* input background */
+  --color-input-border: #d1d5db; /* input border */
+  --color-input-text: #111827; /* input text */
+  --color-input-placeholder: #9ca3af;
+
+  /* Icon colors */
+  --color-icon-default: #374151;
+  --color-icon-muted: #9ca3af;
+
+  /* State colors */
+  --color-success: #22c55e; /* green-500 */
+  --color-success-light: #dcfce7;
+  --color-error: #ef4444; /* red-500 */
+  --color-error-light: #fee2e2;
+  --color-warning: #f59e0b; /* amber-500 */
+  --color-warning-light: #fef3c7;
+
+  /* Disabled */
+  --color-disabled-background: #e5e7eb;
+  --color-disabled-text: #9ca3af;
+
+  /* Surface elevated */
+  --color-surface-elevated: #ffffff;
+  --color-surface-elevated-border: #e5e7eb;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Base colors we declare hear this color code. It's work hear just a variable and default theme dark modes*/
+    --color-background: #121212;
+    --color-foreground: #e5e7eb;
+    --color-surface: #1f2937; /* dark card background */
+    --color-border: #374151; /* dark borders */
+    --color-muted: #9ca3af;
+
+    /* Primary colors */
+    --color-primary: #3b82f6; /* blue-500 */
+    --color-primary-hover: #2563eb;
+    --color-primary-active: #1d4ed8;
+    --color-primary-text: #ffffff;
+
+    /* secondary colors */
+    --color-secondary: oklch(65.6% 0.241 354.308); /* pink-500 */
+    --color-secondary-hover: oklch(52.5% 0.223 3.958); /*pink-700*/
+    --color-secondary-active: oklch(40.8% 0.153 2.432); /*pink-900*/
+    --color-secondary-text: #ffffff;
+
+    /* Text colors */
+    --color-text-primary: var(--color-foreground);
+    --color-text-secondary: #9ca3af;
+    --color-text-inverse: #000000;
+
+    /* Button backgrounds */
+    --color-button-background: var(--color-primary);
+    --color-button-hover: var(--color-primary-hover);
+    --color-button-active: var(--color-primary-active);
+    --color-button-text: var(--color-primary-text);
+
+    /* Input fields */
+    --color-input-background: #374151;
+    --color-input-border: #4b5563;
+    --color-input-text: #d1d5db;
+    --color-input-placeholder: #6b7280;
+
+    /* Icon colors */
+    --color-icon-default: #d1d5db;
+    --color-icon-muted: #6b7280;
+
+    /* State colors */
+    --color-success: #22c55e;
+    --color-success-light: #166534;
+    --color-error: #ef4444;
+    --color-error-light: #b91c1c;
+    --color-warning: #f59e0b;
+    --color-warning-light: #78350f;
+
+    /* Disabled */
+    --color-disabled-background: #374151;
+    --color-disabled-text: #6b7280;
+
+    /* Surface elevated */
+    --color-surface-elevated: #1f2937;
+    --color-surface-elevated-border: #4b5563;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer components {
+  .btn-primary {
+    border-radius: calc(infinity * 1px);
+    background-color: var(--color-violet-500);
+    padding-inline: --spacing(5);
+    padding-block: --spacing(2);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-white);
+    box-shadow: var(--shadow-md);
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-violet-700);
+      }
+    }
+  }
+  .my-btn {
+    @apply font-semibold bg-primary cursor-pointer px-4 py-2 rounded-full hover:bg-primaryHover;
+  }
 }
